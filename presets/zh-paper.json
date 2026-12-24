@@ -1,0 +1,279 @@
+{
+  "schema": "taionis-word/1",
+  "roles": {
+    "title": {
+      "p": {
+        "jc": "center",
+        "firstLineChars": "0",
+        "line": "360",
+        "lineRule": "auto",
+        "before": "0",
+        "after": "240",
+        "left": "0",
+        "right": "0",
+        "keepNext": true
+      },
+      "r": {
+        "ascii": "Times New Roman",
+        "hAnsi": "Times New Roman",
+        "eastAsia": "黑体",
+        "sz": "36",
+        "b": true,
+        "color": "000000"
+      }
+    },
+    "h1": {
+      "p": {
+        "jc": "left",
+        "firstLineChars": "0",
+        "line": "360",
+        "lineRule": "auto",
+        "before": "240",
+        "after": "120",
+        "left": "0",
+        "right": "0",
+        "keepNext": true,
+        "outlineLvl": "0"
+      },
+      "r": {
+        "ascii": "Times New Roman",
+        "hAnsi": "Times New Roman",
+        "eastAsia": "黑体",
+        "sz": "32",
+        "b": true,
+        "color": "000000"
+      }
+    },
+    "h2": {
+      "p": {
+        "jc": "left",
+        "firstLineChars": "0",
+        "line": "360",
+        "lineRule": "auto",
+        "before": "240",
+        "after": "120",
+        "left": "0",
+        "right": "0",
+        "keepNext": true,
+        "outlineLvl": "1"
+      },
+      "r": {
+        "ascii": "Times New Roman",
+        "hAnsi": "Times New Roman",
+        "eastAsia": "黑体",
+        "sz": "28",
+        "b": true,
+        "color": "000000"
+      }
+    },
+    "h3": {
+      "p": {
+        "jc": "left",
+        "firstLineChars": "0",
+        "line": "360",
+        "lineRule": "auto",
+        "before": "240",
+        "after": "120",
+        "left": "0",
+        "right": "0",
+        "keepNext": true,
+        "outlineLvl": "2"
+      },
+      "r": {
+        "ascii": "Times New Roman",
+        "hAnsi": "Times New Roman",
+        "eastAsia": "黑体",
+        "sz": "24",
+        "b": true,
+        "color": "000000"
+      }
+    },
+    "body": {
+      "p": {
+        "jc": "both",
+        "firstLineChars": "200",
+        "line": "360",
+        "lineRule": "auto",
+        "before": "0",
+        "after": "0",
+        "left": "0",
+        "right": "0"
+      },
+      "r": {
+        "ascii": "Times New Roman",
+        "hAnsi": "Times New Roman",
+        "eastAsia": "宋体",
+        "sz": "24",
+        "b": false,
+        "color": "000000"
+      }
+    },
+    "abstract": {
+      "p": {
+        "jc": "both",
+        "firstLineChars": "0",
+        "line": "360",
+        "lineRule": "auto",
+        "before": "0",
+        "after": "0",
+        "left": "0",
+        "right": "0"
+      },
+      "r": {
+        "ascii": "Times New Roman",
+        "hAnsi": "Times New Roman",
+        "eastAsia": "宋体",
+        "sz": "24",
+        "b": false,
+        "color": "000000"
+      }
+    },
+    "keywords": {
+      "p": {
+        "jc": "left",
+        "firstLineChars": "0",
+        "line": "360",
+        "lineRule": "auto",
+        "before": "0",
+        "after": "0",
+        "left": "0",
+        "right": "0"
+      },
+      "r": {
+        "ascii": "Times New Roman",
+        "hAnsi": "Times New Roman",
+        "eastAsia": "宋体",
+        "sz": "22",
+        "b": false,
+        "color": "000000"
+      }
+    },
+    "figure_caption": {
+      "p": {
+        "jc": "center",
+        "firstLineChars": "0",
+        "line": "360",
+        "lineRule": "auto",
+        "before": "0",
+        "after": "120",
+        "left": "0",
+        "right": "0",
+        "keepLines": true
+      },
+      "r": {
+        "ascii": "Times New Roman",
+        "hAnsi": "Times New Roman",
+        "eastAsia": "宋体",
+        "sz": "21",
+        "b": false,
+        "color": "000000"
+      }
+    },
+    "table_caption": {
+      "p": {
+        "jc": "center",
+        "firstLineChars": "0",
+        "line": "360",
+        "lineRule": "auto",
+        "before": "0",
+        "after": "0",
+        "left": "0",
+        "right": "0",
+        "keepNext": true
+      },
+      "r": {
+        "ascii": "Times New Roman",
+        "hAnsi": "Times New Roman",
+        "eastAsia": "宋体",
+        "sz": "21",
+        "b": false,
+        "color": "000000"
+      }
+    },
+    "table_header": {
+      "p": {
+        "jc": "center",
+        "firstLineChars": "0",
+        "line": "360",
+        "lineRule": "auto",
+        "before": "0",
+        "after": "0",
+        "left": "0",
+        "right": "0"
+      },
+      "r": {
+        "ascii": "Times New Roman",
+        "hAnsi": "Times New Roman",
+        "eastAsia": "宋体",
+        "sz": "21",
+        "b": true,
+        "color": "000000"
+      }
+    },
+    "table_body": {
+      "p": {
+        "jc": "center",
+        "firstLineChars": "0",
+        "line": "360",
+        "lineRule": "auto",
+        "before": "0",
+        "after": "0",
+        "left": "0",
+        "right": "0"
+      },
+      "r": {
+        "ascii": "Times New Roman",
+        "hAnsi": "Times New Roman",
+        "eastAsia": "宋体",
+        "sz": "21",
+        "b": false,
+        "color": "000000"
+      }
+    },
+    "reference": {
+      "p": {
+        "jc": "left",
+        "line": "360",
+        "lineRule": "auto",
+        "before": "0",
+        "after": "0",
+        "left": "420",
+        "right": "0",
+        "hanging": "420"
+      },
+      "r": {
+        "ascii": "Times New Roman",
+        "hAnsi": "Times New Roman",
+        "eastAsia": "宋体",
+        "sz": "21",
+        "b": false,
+        "color": "000000"
+      }
+    },
+    "figure": {
+      "p": {
+        "jc": "center",
+        "keepNext": true,
+        "line": "240",
+        "lineRule": "auto",
+        "firstLine": "0"
+      },
+      "r": {}
+    }
+  },
+  "sections": [
+    {
+      "pgSz": {
+        "w": "11906",
+        "h": "16838",
+        "orient": "portrait"
+      },
+      "pgMar": {
+        "left": "1440",
+        "right": "1440",
+        "top": "1440",
+        "bottom": "1440"
+      }
+    }
+  ]
+}

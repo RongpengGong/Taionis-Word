@@ -1,0 +1,48 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taionis Word · 太元排版复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5fa;color:#192947;font:15px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}main{max-width:1180px;margin:auto;padding:0 28px 48px}header,.row,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{padding:22px 0;border-bottom:1px solid #d5deeb;font-size:19px;letter-spacing:-.3px}header img{width:38px;height:38px;border-radius:11px}header small{margin-left:auto}small,.muted{color:#5d718d;font-size:13px}h1{font-size:clamp(25px,4vw,36px);margin:26px 0 6px;letter-spacing:-1px}h2{font-size:19px;margin:0 0 16px}nav{padding:22px 0 14px}button,select{cursor:pointer;color:#27466c;border:1px solid #ced8e7;background:white;padding:8px 14px;font:inherit;border-radius:8px}button.active,#play{color:white;background:#1b54e8;border-color:#1b54e8}button:hover{box-shadow:0 1px 5px #14295730}.grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(255px,1fr);gap:18px}.paper,aside,#qa{background:white;border:1px solid #e1e6f0;border-radius:14px;padding:24px}.paper{height:570px;overflow:auto;position:relative;padding:26px 122px 26px 22px}.line{position:relative;padding:12px 12px 12px 50px;min-height:52px;cursor:pointer;border:1px solid transparent;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:6px;transition:background .22s}.line small{position:absolute;left:8px;top:15px;color:#90a0b7;font:12px monospace}.line:hover{background:#f5f8fc}.line.focus{background:#edf4ff;border-color:#a9c5ff}.cursor{position:absolute;right:9px;top:0;color:white;font-size:12px;border-radius:6px;padding:2px 9px;pointer-events:none}.ready .cursor{transition:transform .29s ease}.cursor:before{content:"";position:absolute;left:-12px;top:-7px;border:7px solid transparent;border-top-color:var(--c);transform:rotate(42deg)}.small{font-size:12px}.changes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;border-top:1px solid #e6ecf5;padding:10px 0;font-size:13px;overflow-wrap:anywhere}.changes b{color:#164bc8;font-weight:600}progress{width:100%;height:8px;accent-color:#1b54e8}#compare{display:grid;grid-template-columns:1fr 1fr;gap:15px}#compare img{width:100%;box-shadow:0 4px 16px #2c436a1a}#compare b{display:block;margin:10px 0}#compare .row{grid-column:1/-1}#qa{margin-top:16px}#qa div{margin:4px 0} [hidden]{display:none!important}@media(max-width:750px){.grid,#compare{grid-template-columns:1fr}main{padding:0 12px 20px}.paper{height:440px;padding:12px 96px 12px 6px}aside{padding:16px}}
+</style>
+<main><header><img src="data:image/png;base64,/*LOGO*/"><strong>Taionis Word</strong><small>太元　/　文档排版</small></header>
+<h1 id="headline"></h1><div id="summary" class="muted"></div>
+<nav><button id="review" class="active">段落复核</button><button id="pages" hidden>页面对比</button><span style="flex:1"></span><button id="play">播放套版过程</button><select id="speed"><option value="900">1×</option><option value="450">2×</option><option value="150">6×</option></select></nav>
+<section class="grid" id="grid"><div class="paper" id="paper"></div><aside><h2 id="current"></h2><progress id="progress"></progress><p id="reason" class="muted"></p><div id="detail"></div><p class="muted">左侧为段落节选与角色示意。字体替换、域结果和实际分页请在目标软件中确认。</p></aside></section>
+<section id="compare" hidden></section><section id="qa"><h2>需要留意</h2></section></main>
+<script>
+const data=/*DATA*/, $=id=>document.getElementById(id), jobs=data.jobs,N=jobs.length, L=data.labels;
+const make=(parent,tag,text,cls)=>{let e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;parent.appendChild(e);return e};
+const colors=['#275ed4','#b24c65','#06846c','#8a59bd','#b16c19','#507597'];
+const lane=r=>r.startsWith('h')||r==='title'?1:r.startsWith('figure')?2:r.startsWith('table')?4:r.startsWith('ref')?3:r==='body'?0:5;
+const nodes=[], cursors=[], lanes=colors.map(()=>[]);
+jobs.forEach((j,i)=>{const e=make($('paper'),'div',j.preview||'〔插图〕','line');make(e,'small',String(j.id).padStart(3,'0'));e.onclick=()=>{stop();show(i)};nodes.push(e);lanes[lane(j.role)].push(i)});
+colors.forEach((c,i)=>{let e=make($('paper'),'span','','cursor');e.style.background=c;e.style.setProperty('--c',c);cursors.push(e)});
+let index=0, timer, live=data.live, finished=false;
+$('headline').textContent=live?'正在应用模板':data.check?.deviations.length?'排版完成，部分格式待复核':'排版完成';
+$('summary').textContent=N+' 段匹配　·　'+Object.values(data.kept).reduce((a,b)=>a+b,0)+' 段保留'+(data.check?'　·　正文与受保护内容校验通过　·　'+data.check.deviations.length+' 项格式差异':'');
+$('progress').max=N||1;
+const align={left:'左对齐',right:'右对齐',both:'两端对齐',center:'居中',distribute:'分散对齐'};
+const fmt=f=>{const r=f.r,p=f.p;return [r.eastAsia,r.ascii,r.sz?Number(r.sz)/2+' pt':null,r.b?'粗体':r.b===false?'常规':null,r.i?'斜体':r.i===false?'常规':null,align[p.jc]||p.jc,p.line?(p.lineRule==='auto'||!p.lineRule?(p.line/240).toFixed(2)+' 倍':p.line/20+' pt'):null,p.firstLineChars?p.firstLineChars/100+' 字符':p.hanging?'悬挂 '+p.hanging/20+' pt':p.firstLine!=null?p.firstLine/20+' pt':null,...['before','after'].map(k=>p[k]!=null?p[k]/20+' pt':null)]}
+function show(i){
+ if(!N){$('current').textContent='仅页面设置';return}
+ nodes[index]?.classList.remove('focus');index=i;const j=jobs[i],e=nodes[i];e.classList.add('focus');
+ if(e.offsetTop<$('paper').scrollTop+10||e.offsetTop+e.offsetHeight>$('paper').scrollTop+$('paper').clientHeight-30)$('paper').scrollTo({top:e.offsetTop-65,behavior:'smooth'});
+ lanes.forEach((arr,k)=>{let idx=arr.find(x=>x>=i),c=cursors[k];c.hidden=idx===undefined;if(!c.hidden){c.textContent=L[jobs[idx].role];c.style.transform='translateY('+(nodes[idx].offsetTop+16)+'px)';c.style.opacity=idx===i?'1':'.64'}});
+ $('current').textContent=L[j.role]+'　/　第 '+j.id+' 段';$('progress').value=i+1;$('reason').textContent=(i+1)+' / '+N+'　套用「'+L[j.rule]+'」';
+ let a=fmt(j.before),b=fmt(j.after);$('detail').replaceChildren();['属性','中文字体','西文字体','字号','字重','字形','对齐','行距','缩进','段前','段后'].forEach((t,k)=>{let n=k-1;if(k&&!b[n])return;let row=make($('detail'),'div','','changes');make(row,'span',t);make(row,'span',k?a[n]||'继承':'原稿');make(row,'b',k?b[n]:'模板')})
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='播放套版过程'}
+$('play').onclick=()=>{if(timer)return stop();if(!N)return;if(index===N-1)show(0);$('play').textContent='暂停';timer=setInterval(()=>index===N-1?stop():show(index+1),Number($('speed').value))};
+$('speed').onchange=()=>{if(timer){stop();$('play').click()}};
+$('play').hidden=$('speed').hidden=live||!N;
+Object.assign(L,{field:'引用域或其他域','empty/math':'空段或公式','revision/control':'修订或内容控件',toc:'目录',override:'指定保留'});
+if(data.held.length){const el=make($('qa'),'details','');make(el,'summary','查看保留的段落编号');make(el,'div',data.held.map(d=>d.id+' '+(L[d.reason]||d.reason)).join('　'))}
+for(const w of data.warnings)make($('qa'),'div',w);
+make($('qa'),'div','保留项目　'+(Object.entries(data.kept).map(([k,v])=>(L[k]||k)+' × '+v).join('　')||'无'));
+for(const d of data.check?.deviations||[])make($('qa'),'div',(d.id?'第 '+d.id+' 段':'第 '+d.section+' 节')+'　'+d.key+'　期望 '+d.expected+'　实际 '+d.actual);
+if(data.preview){let [pics,sizes]=data.preview; $('pages').hidden=false;make($('compare'),'div','LibreOffice 预览　·　原稿 '+sizes[0]+' 页　·　套版后 '+sizes[1]+' 页　·　按页码对照','row');for(let i=0;i<Math.max(...pics.map(x=>x.length));i++)pics.forEach((imgs,k)=>{let div=make($('compare'),'div','');make(div,'b',(k?'套版后':'原稿')+'　'+(i+1));if(imgs[i])make(div,'img','').src=imgs[i]})}
+function tab(p){$('compare').hidden=!p;$('grid').hidden=p;$('review').classList.toggle('active',!p);$('pages').classList.toggle('active',p);stop();$('play').hidden=$('speed').hidden=p||live||!N;if(!p)show(index)}
+$('pages').onclick=()=>tab(true);$('review').onclick=()=>tab(false);
+show(0);requestAnimationFrame(()=>requestAnimationFrame(()=>$('paper').classList.add('ready')));window.onresize=()=>show(index);
+window.tick=(n,status)=>{if(n)show(n-1);if(status!=='working'){finished=true;$('headline').textContent=status==='done'?'套版完成，请查看复核报告':'排版中断，请检查错误信息'}};
+if(live){function poll(){if(finished)return;let s=document.createElement('script');s.src='status.js?v='+Date.now();s.onload=s.onerror=()=>{s.remove();setTimeout(poll,180)};document.body.appendChild(s)}poll()}
+</script></html>
